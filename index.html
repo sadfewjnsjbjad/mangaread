@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="icon_locaitonRN.png">
+    <link rel="stylesheet" href="style.css">
+    <title>MangaWeb | الرئيسية</title>
+</head>
+<body>
+    <header>
+        <h2>MANGA<span>WEB</span></h2>
+        <button onclick="location.href='admin.html'" style="background:var(--accent); color:white; border:none; padding:8px 15px; border-radius:5px;">لوحة التحكم</button>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="mainSearch" placeholder="ابحث عن مانجا أو رواية..." onkeyup="searchManga()">
+    </div>
+
+    <div id="manga-grid"></div>
+
+    <script src="script.js"></script>
+    <script>displayManga();</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>لوحة التحكم</title>
+</head>
+<body>
+    <header><h2>لوحة التحكم</h2> <button onclick="location.href='index.html'">الرئيسية</button></header>
+
+    <div class="admin-box">
+        <h3 id="form-title">إضافة / تعديل عمل</h3>
+        <input type="hidden" id="edit-id">
+        <input type="text" id="title" placeholder="اسم العمل">
+        <input type="text" id="cover" placeholder="رابط الغلاف">
+        <input type="text" id="banner" placeholder="رابط البنر">
+        <textarea id="desc" placeholder="قصة العمل..."></textarea>
+        
+        <div style="background:#111; padding:10px; border-radius:8px; margin-bottom:15px;">
+            <h4>إدارة الشخصيات (تعديل مباشر):</h4>
+            <input type="text" id="char-search" placeholder="ابحث عن شخصية للتعديل..." onkeyup="filterChars()">
+            <textarea id="chars" style="height:100px;" placeholder="الاسم|الرابط|الجنس|الوصف (سطر لكل شخصية)"></textarea>
+        </div>
+
+        <div style="border:1px dashed var(--accent); padding:10px; border-radius:8px; margin-bottom:15px;">
+            <h4>إضافة فصل جديد:</h4>
+            <input type="text" id="chap-title" placeholder="رقم الفصل">
+            <textarea id="chap-pages" placeholder="روابط الصفحات (فاصلة بينها)"></textarea>
+        </div>
+
+        <button onclick="saveManga()" style="background:var(--accent); color:white; width:100%; padding:15px; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">حفظ البيانات</button>
+
+        <hr style="margin:30px 0; border-color:#333">
+        <h3>الأعمال المرفوعة</h3>
+        <div id="admin-list"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>displayAdminList();</script>
+</body>
+</html>
